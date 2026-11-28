@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Instructions Are Data | Dr. Rez Khan</title>
+<meta name="description" content="A technical book in progress on securing AI agent systems: how to design them so that a model steered by hostile text still cannot do serious damage.">
+<meta name="theme-color" content="#07111f"><link rel="canonical" href="https://dr.rezkhan.net/book/">
+<meta property="og:type" content="book"><meta property="og:url" content="https://dr.rezkhan.net/book/"><meta property="og:title" content="Instructions Are Data: Systems, Security, and the Boundaries of Code"><meta property="og:description" content="A technical book in progress on securing AI agent systems, by Dr. Rez Khan."><meta property="og:image" content="https://dr.rezkhan.net/assets/Rez%20Professional.jpeg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Instructions Are Data"><meta name="twitter:description" content="A technical book in progress on securing AI agent systems, by Dr. Rez Khan."><meta name="twitter:image" content="https://dr.rezkhan.net/assets/Rez%20Professional.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><script src="https://unpkg.com/lucide@latest"></script><link rel="stylesheet" href="../common.css?v=202611202040">
+<style>
+.book-hero { padding:clamp(4rem,8vw,7rem) 0 clamp(3.5rem,7vw,6rem); max-width:52rem; }
+.book-hero h1 { font-family:"Space Grotesk",sans-serif; font-size:clamp(2.6rem,5.2vw,4.8rem); line-height:1; letter-spacing:-.05em; font-weight:600; text-wrap:balance; }
+.book-hero .book-subtitle { margin-top:1rem; font-family:"Space Grotesk",sans-serif; font-size:clamp(1.15rem,2vw,1.5rem); color:var(--blue); letter-spacing:-.02em; }
+.book-hero .hero-lede { margin-top:1.75rem; max-width:40rem; color:#465261; line-height:1.65; font-size:1.06rem; }
+.book-status { display:inline-flex; align-items:center; gap:.5rem; margin-top:1.75rem; padding:.45rem .85rem; border:1px solid #d2d8df; border-radius:999px; font-size:.8rem; color:#465261; background:rgba(255,255,255,.6); }
+.book-status .status-dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--blue); }
+.book-section { padding:clamp(4rem,8vw,7rem) 0; border-top:1px solid rgba(7,17,31,.13); }
+.book-prose { max-width:44rem; color:#38424f; line-height:1.7; font-size:1rem; }
+.book-prose p+p { margin-top:1rem; }
+.book-prose strong { color:var(--ink); }
+.book-list { list-style:none; display:grid; gap:1.25rem; max-width:44rem; }
+.book-list li { color:#38424f; line-height:1.65; padding-left:1.25rem; border-left:2px solid #d2d8df; }
+.book-list li strong { color:var(--ink); }
+.proof-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.proof-grid .service-card { min-height:auto; }
+.proof-grid ul { margin-top:.5rem; padding-left:1.1rem; color:#697583; line-height:1.6; font-size:.93rem; }
+.proof-grid li+li { margin-top:.4rem; }
+@media (max-width:800px) { .proof-grid { grid-template-columns:1fr; } }
+</style>
+</head><body class="home-page"><div class="landing-shell">
+<header class="landing-nav"><a class="wordmark" href="../" aria-label="Dr. Rez Khan, home"><span class="wordmark-mark">RK</span><span>Dr. Rez Khan</span></a><nav class="landing-nav-links" aria-label="Primary navigation"><a href="../#work">Work</a><a href="./" aria-current="page">Book</a><a href="../share/" aria-label="Share this site"><i data-lucide="qr-code" aria-hidden="true"></i><span>Share</span></a></nav><a class="nav-cta" href="https://serenus.one/inquire" target="_blank" rel="noopener noreferrer">Let’s talk <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></header>
+<main id="top">
+<section class="book-hero" aria-labelledby="book-title">
+<p class="eyebrow"><span></span> A book in progress</p>
+<h1 id="book-title">Instructions Are Data</h1>
+<p class="book-subtitle">Systems, Security, and the Boundaries of Code</p>
+<p class="hero-lede">A practical guide to building AI agent systems when the model at the centre cannot be trusted to enforce its own boundaries. Agents read email, tickets, web pages, and code, and then they act. Anyone who can put text in front of an agent can try to direct it. This book shows how to design the system around the model so that the outcome stays acceptable when they succeed.</p>
+<p class="book-status"><span class="status-dot"></span>Advance review edition. All seventeen chapters drafted; labs and fact-checking under way.</p>
+</section>
+
+<section class="book-section" aria-labelledby="idea-title">
+<div class="section-intro compact"><p class="section-kicker">The argument</p><h2 id="idea-title">Assume the agent can be steered. Then make that survivable.</h2></div>
+<div class="book-prose">
+<p>A language model reads its operator's rules, its user's request, and a stranger's web page as one stream of text. It has no reliable way to tell an instruction from a piece of data. Agent security is therefore classic security reappearing in a new place: the confused deputy, in-band signaling, and stored cross-site scripting, with an interpreter that reads natural language and takes requests from other agents.</p>
+<p>The book does not rely on the model resisting manipulation. It asks what the surrounding system lets a steered model do, and it builds controls that hold whatever the model has been persuaded of.</p>
+</div>
+</section>
+
+<section class="book-section" aria-labelledby="learn-title">
+<div class="section-intro compact"><p class="section-kicker">What you learn</p><h2 id="learn-title">Five ideas that carry most of the weight.</h2></div>
+<ul class="book-list">
+<li><strong>Gates, not only guardrails.</strong> Prompt instructions and classifiers lower the rate of successful attacks. A gate is enforced by the harness around the model: a permission, an approval, an egress rule. The book counts the two separately.</li>
+<li><strong>Source-to-sink tracing.</strong> A threat-modeling method for agents: list every place untrusted text can enter, every action that matters, and every path between them, through memory, shared stores, and other agents. Then cut, gate, or knowingly accept each one.</li>
+<li><strong>Breaking the lethal trifecta.</strong> No agent exposed to untrusted content should reach both private data and an outbound channel. Exposure tracking in the harness enforces it.</li>
+<li><strong>Attenuated delegation.</strong> Authority passed between agents can only shrink at each hop, so no message an agent is persuaded to send can grant an operation its original principal never had.</li>
+<li><strong>Typed boundaries.</strong> Untrusted content reaches privileged code only as values with narrow types, extracted by a quarantined reader. The attacker can still choose among allowed values, and the book bounds how much that choice can carry.</li>
+</ul>
+</section>
+
+<section class="book-section" aria-labelledby="how-title">
+<div class="section-intro compact"><p class="section-kicker">How it works</p><h2 id="how-title">One fictional company, attacked and then rebuilt.</h2></div>
+<div class="service-grid">
+<article class="service-card"><div class="service-icon"><i data-lucide="waypoints" aria-hidden="true"></i></div><p class="service-number">Part I</p><h3>The attack surface</h3><p>Why agents break the old model, how an agent system is built, and a method for tracing untrusted text to consequential actions.</p></article>
+<article class="service-card featured-service"><div class="service-icon"><i data-lucide="scan-search" aria-hidden="true"></i></div><p class="service-number">Part II</p><h3>Attacks</h3><p>Prompt injection, tool abuse, memory poisoning, agent against agent, supply chain, and exfiltration, each run against Meridian, a fictional five-agent platform, with labs.</p></article>
+<article class="service-card"><div class="service-icon"><i data-lucide="shield-check" aria-hidden="true"></i></div><p class="service-number">Parts III and IV</p><h3>Defenses and operations</h3><p>Least privilege, isolation, identity and delegation, human approval, guardrails, red teaming, observability, and governance, with every attack re-run against the hardened system.</p></article>
+</div>
+</section>
+
+<section class="book-section" aria-labelledby="proof-title">
+<div class="section-intro compact"><p class="section-kicker">How firmly it is known</p><h2 id="proof-title">Every claim says whether it is proved, measured, documented, or judged.</h2></div>
+<div class="proof-grid">
+<article class="service-card"><h3>Proved, and checked by machine</h3><p>An appendix states the book's core rules as theorems over a model in which the language model may do anything at all with what it reads. The main results are checked in the Lean 4 proof assistant.</p><ul><li>Noninterference for integrity and for confidentiality</li><li>The lethal trifecta rule, stated for the values that leave the system</li><li>A bound, in bits, on what crosses a typed boundary</li><li>Attenuation of delegation chains</li></ul></article>
+<article class="service-card"><h3>What the proofs do not say</h3><p>They say nothing about how often a model is steered. That is measured, in labs that report a rate with the number of runs, the model, and the date. They also assume the harness labels every source correctly and checks every action when it runs. The book lists those assumptions and maps each to the code that must meet it.</p></article>
+</div>
+</section>
+
+<section class="book-section" aria-labelledby="who-title">
+<div class="section-intro compact"><p class="section-kicker">Who it is for</p><h2 id="who-title">Engineers who build agent systems, and the people who review them.</h2></div>
+<div class="book-prose"><p>Readers should program fluently in Python or TypeScript and know basic security vocabulary. No background in machine learning is needed. By the end, a reader can threat-model a multi-agent system, attack it in a lab, and ship it with controls they can defend.</p></div>
+</section>
+
+<section class="contact-section" aria-labelledby="contact-title"><p class="section-kicker">Advance copies</p><h2 id="contact-title">Reviewing agent security, or hiring for it? Ask for an advance copy.</h2><div class="contact-actions"><a class="button button-light" href="https://serenus.one/inquire" target="_blank" rel="noopener noreferrer">Request a copy <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></section>
+</main>
+<footer class="landing-footer"><p>© 2026 Dr. Rez Khan</p><nav aria-label="Social links"><a href="https://www.linkedin.com/in/rez-khan/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/DoctorKhan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/RezKKhan" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.tiktok.com/@dr.rez.khan" target="_blank" rel="noopener noreferrer">TikTok</a></nav></footer>
+</div><script src="../common.js?v=202611202040"></script></body></html>
