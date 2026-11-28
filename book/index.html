@@ -3,11 +3,15 @@
 <title>Instructions Are Data | Rez Khan, PhD</title>
 <meta name="description" content="A technical book in progress on securing AI agent systems: how to design them so that a model steered by hostile text still cannot do serious damage.">
 <meta name="theme-color" content="#07111f"><link rel="canonical" href="https://dr.rezkhan.net/book/">
-<meta property="og:type" content="book"><meta property="og:url" content="https://dr.rezkhan.net/book/"><meta property="og:title" content="Instructions Are Data: Systems, Security, and the Boundaries of Code"><meta property="og:description" content="A technical book in progress on securing AI agent systems, by Rez Khan, PhD."><meta property="og:image" content="https://dr.rezkhan.net/assets/Rez%20Professional.jpeg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Instructions Are Data"><meta name="twitter:description" content="A technical book in progress on securing AI agent systems, by Rez Khan, PhD."><meta name="twitter:image" content="https://dr.rezkhan.net/assets/Rez%20Professional.jpeg">
+<meta property="og:type" content="book"><meta property="og:url" content="https://dr.rezkhan.net/book/"><meta property="og:title" content="Instructions Are Data: Systems, Security, and the Boundaries of Code"><meta property="og:description" content="A technical book in progress on securing AI agent systems, by Rez Khan, PhD."><meta property="og:image" content="https://dr.rezkhan.net/assets/book-og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Instructions Are Data"><meta name="twitter:description" content="A technical book in progress on securing AI agent systems, by Rez Khan, PhD."><meta name="twitter:image" content="https://dr.rezkhan.net/assets/book-og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><script src="https://unpkg.com/lucide@latest"></script><link rel="stylesheet" href="../common.css?v=202611202040">
 <style>
-.book-hero { padding:clamp(4rem,8vw,7rem) 0 clamp(3.5rem,7vw,6rem); max-width:52rem; }
+.book-hero { padding:clamp(3rem,7vw,6rem) 0 clamp(3.5rem,7vw,6rem); display:grid; grid-template-columns:minmax(0,1fr) minmax(15rem,22rem); grid-template-areas:"copy cover"; gap:clamp(2.5rem,6vw,5rem); align-items:center; }
+.book-hero-copy { grid-area:copy; max-width:44rem; }
+.book-cover { grid-area:cover; margin:0; justify-self:end; width:100%; }
+.book-cover img { display:block; width:100%; height:auto; border-radius:.35rem .6rem .6rem .35rem; box-shadow:0 1px 2px rgba(7,17,31,.12), 0 24px 48px -12px rgba(7,17,31,.35), inset 0 0 0 1px rgba(255,255,255,.06); }
+@media (max-width:800px) { .book-hero { grid-template-columns:1fr; grid-template-areas:"cover" "copy"; gap:2rem; } .book-cover { justify-self:start; width:min(11.5rem,50vw); } }
 .book-hero h1 { font-family:"Space Grotesk",sans-serif; font-size:clamp(2.6rem,5.2vw,4.8rem); line-height:1; letter-spacing:-.05em; font-weight:600; text-wrap:balance; }
 .book-hero .book-subtitle { margin-top:1rem; font-family:"Space Grotesk",sans-serif; font-size:clamp(1.15rem,2vw,1.5rem); color:var(--blue); letter-spacing:-.02em; }
 .book-hero .hero-lede { margin-top:1.75rem; max-width:40rem; color:#465261; line-height:1.65; font-size:1.06rem; }
@@ -30,11 +34,13 @@
 <header class="landing-nav"><a class="wordmark" href="../" aria-label="Rez Khan, home"><span class="wordmark-mark">RK</span><span>Rez Khan, PhD</span></a><nav class="landing-nav-links" aria-label="Primary navigation"><a href="../#work">Work</a><a href="./" aria-current="page">Book</a><a href="../share/" aria-label="Share this site"><i data-lucide="qr-code" aria-hidden="true"></i><span>Share</span></a></nav><a class="nav-cta" href="https://serenus.one/inquire" target="_blank" rel="noopener noreferrer">Let’s talk <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></header>
 <main id="top">
 <section class="book-hero" aria-labelledby="book-title">
-<p class="eyebrow"><span></span> A book in progress</p>
+<figure class="book-cover"><img src="../assets/book-cover.jpg" width="900" height="1350" alt="Cover of Instructions Are Data: Systems, Security, and the Boundaries of Code, by Rez Khan, PhD" fetchpriority="high"></figure>
+<div class="book-hero-copy"><p class="eyebrow"><span></span> A book in progress</p>
 <h1 id="book-title">Instructions Are Data</h1>
 <p class="book-subtitle">Systems, Security, and the Boundaries of Code</p>
 <p class="hero-lede">A practical guide to building AI agent systems when the model at the centre cannot be trusted to enforce its own boundaries. Agents read email, tickets, web pages, and code, and then they act. Anyone who can put text in front of an agent can try to direct it. This book shows how to design the system around the model so that the outcome stays acceptable when they succeed.</p>
 <p class="book-status"><span class="status-dot"></span>Advance review edition. All seventeen chapters drafted; labs and fact-checking under way.</p>
+</div>
 </section>
 
 <section class="book-section" aria-labelledby="idea-title">
