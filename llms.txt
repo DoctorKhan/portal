@@ -2,5 +2,5 @@
 
 > This site has moved. Nothing remains here except redirects.
 
-- [Rez Khan, PhD: AI security](https://serenus.one/rezkhan): profile, now on Serenus One. Writing: https://serenus.one/rezkhan/writing
+- [Rez Khan, PhD: AI security](https://doctorkhan.github.io/): profile. Writing: https://doctorkhan.github.io/writing/
 - [Instructions Are Data: Systems, Security, and the Boundaries of Code](https://doctorkhan.github.io/instructions-are-data/): the book's own site.
