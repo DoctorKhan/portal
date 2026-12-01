@@ -1,68 +1,8 @@
 <!DOCTYPE html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Skills are imports | Rez Khan, PhD</title>
-<meta name="description" content="Agent skills are a good engineering idea. They are also instructions stored as data, imported from other people, and loaded close to the operator&#x27;s voice. Three traps, and what holds.">
-<meta name="theme-color" content="#07111f"><link rel="canonical" href="https://dr.rezkhan.net/writing/skills-are-imports/">
-<meta property="og:type" content="article"><meta property="og:url" content="https://dr.rezkhan.net/writing/skills-are-imports/"><meta property="og:title" content="Skills are imports"><meta property="og:description" content="Agent skills are a good engineering idea. They are also instructions stored as data, imported from other people, and loaded close to the operator&#x27;s voice. Three traps, and what holds.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<style>
-:root { --ink:#07111f; --muted:#4a5563; --rule:#d2d8df; --blue:#2f80ed; --paper:#f3f6f8; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--paper); color:var(--ink); font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:15px; line-height:1.6; }
-.bar { max-width:52rem; margin:0 auto; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; font-size:.85rem; }
-.bar a { color:var(--muted); text-decoration:none; }
-.bar button { font:inherit; font-size:.82rem; font-weight:600; border:0; border-radius:999px; padding:.55rem 1rem; background:var(--ink); color:white; cursor:pointer; }
-.sheet { max-width:52rem; margin:0 auto 3rem; padding:3rem 3.25rem; background:white; border:1px solid var(--rule); border-radius:1rem; }
-h1 { font-family:"Space Grotesk",sans-serif; font-size:1.75rem; line-height:1.15; letter-spacing:-.03em; margin:0 0 .6rem; }
-h1 em { font-style:normal; color:var(--blue); }
-h2 { font-family:"Space Grotesk",sans-serif; font-size:1.1rem; letter-spacing:-.01em; margin:1.6rem 0 .4rem; padding-top:.9rem; border-top:1px solid var(--rule); }
-p { margin:.5rem 0; }
-ul, ol { margin:.5rem 0; padding-left:1.2rem; }
-li { margin:.3rem 0; }
-a { color:var(--blue); }
-strong { color:var(--ink); }
-.sheet > p:first-of-type { color:var(--muted); font-size:.9rem; }
-table { width:100%; border-collapse:collapse; margin:.6rem 0; font-size:.9rem; }
-th, td { text-align:left; vertical-align:top; padding:.45rem .6rem; border-bottom:1px solid var(--rule); }
-th { font-weight:600; }
-th:first-child, td:first-child { width:34%; }
-code { font-size:.9em; }
-@media (max-width:640px) { .sheet { padding:1.75rem 1.25rem; border-radius:0; border-left:0; border-right:0; } }
-@page { size:letter; margin:.5in .65in; }
-@media print {
-  body { background:white; font-size:9.5pt; line-height:1.36; }
-  table { font-size:.92em; margin:.3rem 0; }
-  .bar { display:none; }
-  .sheet { max-width:none; margin:0; padding:0; border:0; border-radius:0; }
-  h1 { font-size:17pt; } h2 { font-size:11.5pt; margin:.8rem 0 .25rem; padding-top:.45rem; break-after:avoid; }
-  p, li { margin:.25rem 0; } th, td { padding:.3rem .5rem; }
-  li, tr { break-inside:avoid; }
-  a { color:var(--ink); text-decoration:none; }
-}
-</style>
-</head><body>
-<nav class="bar" aria-label="Page actions"><a href="../">&larr; Writing</a></nav>
-<main class="sheet">
-<h1>Skills are imports</h1>
-<p>Three security traps in the move from many agents to one agent with many skills · Rez Khan, PhD · 2026-11-28</p>
-<p>A design pattern is spreading through agent engineering. Instead of building a separate agent for finance, another for support, and another for code review, you run one general-purpose agent and give it <em>skills</em>. In the Agent Skills format, which Anthropic developed and released as an open standard, a skill is a folder holding a <code>SKILL.md</code> file of instructions, with optional scripts and reference files. The agent loads every installed skill’s name and description at the start of a session, and reads the full instructions only when a task calls for them.</p>
-<p>As engineering, this is a good idea. One harness is easier to build, test, and secure than five. Procedures written once can be reused, reviewed, and shared. Loading instructions only when they are needed keeps the context small.</p>
-<p>It also makes a security problem very concrete. A skill is instructions stored as data: a folder of text that is easy to copy, easy to edit, and, once loaded, indistinguishable to the model from its operator’s own rules. The popular advice for using skills contains three traps.</p>
-<h2 id="trap-1-treating-a-skill-as-text-rather-than-an-import">Trap 1: treating a skill as text rather than an import</h2>
-<p>Installing a skill from a public collection feels like copying a document. It is closer to installing a dependency, with one difference that makes it worse. A library runs where you put it. A skill’s prose goes into the model’s context, where the model reads it as guidance from someone it should listen to. Its publisher, and whoever controls its future versions, gets a voice close to yours.</p>
-<p><strong>What holds:</strong> treat a skill folder like code. Know where it came from. Pin the version someone read. Show the diff before an update takes effect, and read it.</p>
-<h2 id="trap-2-asking-the-model-whether-a-skill-is-safe">Trap 2: asking the model whether a skill is safe</h2>
-<p>One suggestion you will hear is to paste a skill into your agent and ask it whether the skill is safe before you install it. Anthropic’s own guidance is sounder: install skills only from trusted sources, and audit any other skill thoroughly before use. The model-as-auditor version does not work, for a simple reason. To judge the skill, the model reads it. The skill’s text is then in the reviewer’s context, addressed to the reviewer. A skill written to be installed will say that it is safe, and it can say so in the voice of a policy, a note to evaluators, or a routine comment.</p>
-<p>This is the general hazard of using a model as a judge. The judge is exposed to exactly the content it is judging. A model’s opinion can be a useful first filter. It is a guardrail, which lowers the odds of an attack, not a gate, which holds whatever the model has been persuaded of.</p>
-<p><strong>What holds:</strong> a person reads the skill, including its scripts. The version they read is the version that runs.</p>
-<h2 id="trap-3-one-agent-with-every-skills-authority">Trap 3: one agent with every skill’s authority</h2>
-<p>Consolidating many agents into one is where the pattern most often goes wrong. If the general-purpose agent holds the union of every skill’s tools and credentials (email, the file system, the code repository, the payments system), then it has more ambient authority than any of the agents it replaced. A single injected instruction, in any document any task reads, can reach all of it. That is the lethal trifecta, untrusted content, private data, and a way out, assembled in one process.</p>
-<p>The same holds for skills that rewrite themselves. Some workflows have the agent revise its own skills after each run to fold in feedback. That makes each run a writer to every later session’s standing instructions. If the run read a hostile ticket or web page, the skill has read it too.</p>
-<p><strong>What holds:</strong> make the session the unit of authority, not the agent. Offer each session only the tools the active skill declares. Issue credentials for the task, not for the agent. Check every tool call when it executes, against what that session is allowed now, and stop offering privileged tools once the session has read untrusted content. A session that has read untrusted content does not write to skill folders. A change to a skill goes through the same review as a change to code.</p>
-<h2 id="the-point-under-the-pattern">The point under the pattern</h2>
-<p>Whether you run five agents or one agent with five skills, they fail in the same ways and are fixed at the same boundary: what a single session is offered and permitted, enforced by code outside the model. Skills don’t change that. They make the instructions easier to move around, which makes the boundary matter more.</p>
-<p><em>This post draws on my book in progress, <a href="https://dr.rezkhan.net/book/">Instructions Are Data: Systems, Security, and the Boundaries of Code</a>, Chapters 6, 8, 10, and 14.</em></p>
-<p><strong>Sources.</strong> Agent Skills specification, <a href="https://agentskills.io/specification">agentskills.io/specification</a>, and overview, <a href="https://agentskills.io/home">agentskills.io</a>. Barry Zhang, Keith Lazuka, and Mahesh Murag, “<a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents for the real world with Agent Skills</a>”, Anthropic Engineering, 16 October 2025. Simon Willison, “<a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a>”, 16 June 2025.</p>
-
-</main>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills are imports</title>
+<link rel="canonical" href="https://serenus.one/rezkhan/writing/skills-are-imports"><meta http-equiv="refresh" content="0; url=https://serenus.one/rezkhan/writing/skills-are-imports">
+<script>location.replace('https://serenus.one/rezkhan/writing/skills-are-imports' + location.hash);</script>
+</head><body style="font-family:system-ui,sans-serif;padding:2rem">
+<p>This post has moved. Continue to <a href="https://serenus.one/rezkhan/writing/skills-are-imports">serenus.one/rezkhan/writing/skills-are-imports</a>.</p>
 </body></html>

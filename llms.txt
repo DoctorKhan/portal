@@ -1,19 +1,6 @@
-# Rez Khan, PhD: AI security
+# dr.rezkhan.net (moved)
 
-> Rez Khan, PhD (physics and neuroscience, The University of Texas at Austin), is an AI security specialist. The work is securing AI agents that read untrusted text and then act: finding the paths where that text can steer an agent into a real action, and building checks in code that stop it.
+> This site has moved. Nothing remains here except redirects.
 
-## Work
-
-- [Home](https://dr.rezkhan.net/): threat modeling, AI red teaming and agent security (authorization and runtime controls for tool-using AI systems).
-- [Writing](https://dr.rezkhan.net/writing/): technical writing on AI agent security.
-- [Serenus One](https://serenus.one/): the AI agent security consultancy where Rez Khan works, doing security reviews for AI agents that call tools or touch customer data. Inquiries: https://serenus.one/inquire
-
-## Book
-
-- [Instructions Are Data: Systems, Security, and the Boundaries of Code](https://dr.rezkhan.net/book/): a technical book on securing AI agent systems, designing them so that a model steered by hostile text still cannot do serious damage. Advance review edition.
-- [One-page summary](https://dr.rezkhan.net/book/summary/) and [technical brief](https://dr.rezkhan.net/book/brief/).
-
-## Elsewhere
-
-- [rezkhan.net](https://rezkhan.net/): Rez Khan's separate author site on attention, overthinking and meditation, home of the book The Rubber Hand. Same person, different subject.
-- [LinkedIn](https://www.linkedin.com/in/rez-khan/), [GitHub](https://github.com/DoctorKhan)
+- [Rez Khan, PhD: AI security](https://serenus.one/rezkhan): profile, now on Serenus One. Writing: https://serenus.one/rezkhan/writing
+- [Instructions Are Data: Systems, Security, and the Boundaries of Code](https://doctorkhan.github.io/instructions-are-data/): the book's own site.
